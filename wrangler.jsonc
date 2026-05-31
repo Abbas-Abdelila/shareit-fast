@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "shareit-fast",
+  "compatibility_date": "2026-05-31",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "@tanstack/react-start/server-entry",
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "APP_ENV": "dev"
+  },
+  "r2_buckets": [
+    {
+      "binding": "ARTIFACTS",
+      "bucket_name": "shareit-fast-artifacts-dev",
+      "jurisdiction": "eu"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "shareit-fast-dev",
+      "database_id": "96b72c7d-ced5-4b8f-a3c3-0e64f70e00b2",
+      "migrations_dir": "drizzle/migrations"
+    }
+  ]
+}
