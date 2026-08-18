@@ -10,33 +10,62 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiArtifactsRouteImport } from './routes/api/artifacts'
+import { Route as AIdRouteImport } from './routes/a/$id'
+import { Route as ApiArtifactsIdRouteImport } from './routes/api/artifacts/$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiArtifactsRoute = ApiArtifactsRouteImport.update({
+  id: '/api/artifacts',
+  path: '/api/artifacts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AIdRoute = AIdRouteImport.update({
+  id: '/a/$id',
+  path: '/a/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiArtifactsIdRoute = ApiArtifactsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiArtifactsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/a/$id': typeof AIdRoute
+  '/api/artifacts': typeof ApiArtifactsRouteWithChildren
+  '/api/artifacts/$id': typeof ApiArtifactsIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/a/$id': typeof AIdRoute
+  '/api/artifacts': typeof ApiArtifactsRouteWithChildren
+  '/api/artifacts/$id': typeof ApiArtifactsIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/a/$id': typeof AIdRoute
+  '/api/artifacts': typeof ApiArtifactsRouteWithChildren
+  '/api/artifacts/$id': typeof ApiArtifactsIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/a/$id' | '/api/artifacts' | '/api/artifacts/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/a/$id' | '/api/artifacts' | '/api/artifacts/$id'
+  id: '__root__' | '/' | '/a/$id' | '/api/artifacts' | '/api/artifacts/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AIdRoute: typeof AIdRoute
+  ApiArtifactsRoute: typeof ApiArtifactsRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +77,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/artifacts': {
+      id: '/api/artifacts'
+      path: '/api/artifacts'
+      fullPath: '/api/artifacts'
+      preLoaderRoute: typeof ApiArtifactsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/a/$id': {
+      id: '/a/$id'
+      path: '/a/$id'
+      fullPath: '/a/$id'
+      preLoaderRoute: typeof AIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/artifacts/$id': {
+      id: '/api/artifacts/$id'
+      path: '/$id'
+      fullPath: '/api/artifacts/$id'
+      preLoaderRoute: typeof ApiArtifactsIdRouteImport
+      parentRoute: typeof ApiArtifactsRoute
+    }
   }
 }
 
+interface ApiArtifactsRouteChildren {
+  ApiArtifactsIdRoute: typeof ApiArtifactsIdRoute
+}
+
+const ApiArtifactsRouteChildren: ApiArtifactsRouteChildren = {
+  ApiArtifactsIdRoute: ApiArtifactsIdRoute,
+}
+
+const ApiArtifactsRouteWithChildren = ApiArtifactsRoute._addFileChildren(
+  ApiArtifactsRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AIdRoute: AIdRoute,
+  ApiArtifactsRoute: ApiArtifactsRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
