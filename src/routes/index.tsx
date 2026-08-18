@@ -44,6 +44,14 @@ function Home() {
 						<span className="block">Want to share something</span>
 						<span className="block font-medium">your agent made?</span>
 					</h1>
+					<p className="mx-auto mt-4 max-w-lg text-sm leading-6 text-neutral-500 sm:text-base">
+						Ever tried to share something, then gave up halfway because it was
+						too much hassle? Not anymore with{" "}
+						<span className="paper-mono font-semibold text-neutral-700">
+							shareit.<span className="text-[var(--brand)]">fast</span>
+						</span>
+						.
+					</p>
 					<Terminal className="mx-auto mt-8 max-w-xl text-left">
 						<TerminalHeader className="relative min-h-9">
 							<div aria-hidden="true" className="flex items-center gap-1.5">
@@ -67,7 +75,9 @@ function Home() {
 							<div className="grid min-w-0 grid-cols-[3rem_minmax(0,1fr)] items-center gap-3 font-medium text-neutral-700">
 								<span className="w-12 shrink-0 font-semibold">you</span>
 								<span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1">
-									<span className="font-semibold text-neutral-600">/share</span>
+									<span className="font-semibold text-[var(--brand)]">
+										/share
+									</span>
 									<span className="text-neutral-400">
 										I would like to show it to the team
 									</span>
@@ -110,7 +120,8 @@ function Home() {
 						agent
 					</p>
 					<p className="mt-2 text-sm leading-6 text-neutral-500">
-						Choose your agent. Copy the setup line. Paste it once.
+						Copy the setup line and paste it into your Claude Code or OpenCode
+						terminal.
 					</p>
 
 					<div className="mt-6 grid gap-3">
