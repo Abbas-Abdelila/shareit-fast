@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Check, Copy, CornerDownLeft, Link2 } from "lucide-react";
 import { useState } from "react";
-import { Kbd } from "#/components/ui/kbd";
 import {
 	Terminal,
 	TerminalContent,
@@ -27,6 +26,13 @@ const INSTALLERS = [
 ] as const;
 
 function Home() {
+	const [demoSent, setDemoSent] = useState(false);
+
+	function sendDemoCommand() {
+		setDemoSent(true);
+		window.setTimeout(() => setDemoSent(false), 1200);
+	}
+
 	return (
 		<main className="flex min-h-dvh flex-col bg-white text-black">
 			<header className="page-wrap flex h-18 shrink-0 items-center">
@@ -81,10 +87,19 @@ function Home() {
 									<span className="text-neutral-400">
 										I would like to show it to the team
 									</span>
-									<Kbd className="h-7 border border-neutral-200 bg-neutral-50 px-2 font-mono text-neutral-800 shadow-[0_1px_0_#d4d4d4]">
-										<CornerDownLeft aria-hidden="true" />
-										Enter
-									</Kbd>
+									<button
+										aria-label="Send the example /share command"
+										className="inline-flex h-7 min-w-16 items-center justify-center gap-1.5 rounded-md border border-neutral-200 bg-white px-2 font-mono text-xs font-bold text-neutral-900 shadow-[0_2px_0_#d4d4d4] transition-[transform,box-shadow] hover:-translate-y-px hover:shadow-[0_3px_0_#d4d4d4] active:translate-y-0.5 active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+										onClick={sendDemoCommand}
+										type="button"
+									>
+										{demoSent ? (
+											<Check aria-hidden="true" size={12} />
+										) : (
+											<CornerDownLeft aria-hidden="true" size={12} />
+										)}
+										{demoSent ? "Sent" : "Enter"}
+									</button>
 								</span>
 							</div>
 							<div className="grid min-w-0 grid-cols-[3rem_minmax(0,1fr)] items-center gap-3 font-medium">
@@ -165,7 +180,7 @@ function Installer({ name, logo, prompt }: (typeof INSTALLERS)[number]) {
 		try {
 			await navigator.clipboard.writeText(prompt);
 			setCopyState("copied");
-			window.setTimeout(() => setCopyState("idle"), 1800);
+			window.setTimeout(() => setCopyState("idle"), 4000);
 		} catch {
 			setCopyState("error");
 		}
@@ -182,9 +197,12 @@ function Installer({ name, logo, prompt }: (typeof INSTALLERS)[number]) {
 			</span>
 			<span className="min-w-0 flex-1">
 				<span className="paper-mono block text-sm font-bold">{name}</span>
-				<span className="mt-1 block text-xs text-neutral-500">
+				<span
+					aria-live="polite"
+					className="mt-1 block text-xs text-neutral-500"
+				>
 					{copyState === "copied"
-						? "Setup line copied"
+						? `Copied. Paste it into your ${name} terminal.`
 						: copyState === "error"
 							? "Could not copy"
 							: "Copy setup line"}
