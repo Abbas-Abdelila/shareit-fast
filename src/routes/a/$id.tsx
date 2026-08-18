@@ -67,7 +67,7 @@ function ArtifactPage() {
 					className="paper-mono text-sm font-bold text-black no-underline"
 					href="/"
 				>
-					shareit.<span className="text-[#d45f3f]">fast</span>
+					shareit.<span className="text-[var(--brand)]">fast</span>
 				</a>
 				<div className="flex items-center gap-2">
 					<button

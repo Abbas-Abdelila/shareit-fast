@@ -1,6 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Check, Copy } from "lucide-react";
+import { Check, Copy, CornerDownLeft, Link2 } from "lucide-react";
 import { useState } from "react";
+import { Kbd } from "#/components/ui/kbd";
+import {
+	Terminal,
+	TerminalContent,
+	TerminalHeader,
+	TerminalTitle,
+} from "#/components/ui/terminal";
 
 export const Route = createFileRoute("/")({ component: Home });
 
@@ -8,14 +15,12 @@ const INSTALLERS = [
 	{
 		name: "Claude Code",
 		logo: "/logos/claude-code.svg",
-		tone: "coral",
 		prompt:
 			"Read https://dev.shareit.fast/setup/claude-code.md and set up super-fast sharing in Claude Code.",
 	},
 	{
 		name: "OpenCode",
 		logo: "/logos/opencode.svg",
-		tone: "violet",
 		prompt:
 			"Read https://dev.shareit.fast/setup/opencode.md and set up super-fast sharing in OpenCode.",
 	},
@@ -29,29 +34,83 @@ function Home() {
 					className="paper-mono inline-flex text-base font-bold text-black no-underline"
 					href="/"
 				>
-					shareit.<span className="text-[#d45f3f]">fast</span>
+					shareit.<span className="text-[var(--brand)]">fast</span>
 				</a>
 			</header>
 
 			<section className="page-wrap grid flex-1 content-center gap-12 py-10 lg:grid-cols-[1fr_0.9fr] lg:items-center lg:gap-20 lg:py-12">
 				<div className="text-center">
-					<h1 className="paper-mono mx-auto max-w-3xl text-4xl font-bold leading-[1.08] tracking-[-0.06em] text-black sm:text-5xl lg:text-[3.25rem]">
-						<span className="lg:whitespace-nowrap">Your agent made it.</span>
-						<br />
-						<span className="font-medium">Now share it.</span>
+					<h1 className="paper-mono mx-auto max-w-3xl text-4xl font-bold leading-[1.12] tracking-[-0.055em] text-black sm:text-5xl lg:text-[3rem]">
+						<span className="block">Want to share something</span>
+						<span className="block font-medium">your agent made?</span>
 					</h1>
-					<p className="mx-auto mt-6 max-w-xl text-base leading-7 text-neutral-600 sm:text-lg">
-						Ever wanted to share something your agent made, but gave up halfway?
-						Hit <code>/share</code> and get a link instantly.
-					</p>
+					<Terminal className="mx-auto mt-8 max-w-xl text-left">
+						<TerminalHeader className="relative min-h-9">
+							<div aria-hidden="true" className="flex items-center gap-1.5">
+								<span className="size-2.5 rounded-full bg-[#ff5f57]" />
+								<span className="size-2.5 rounded-full bg-[#febc2e]" />
+								<span className="size-2.5 rounded-full bg-[#28c840]" />
+							</div>
+							<TerminalTitle className="absolute left-1/2 -translate-x-1/2">
+								Agent session
+							</TerminalTitle>
+						</TerminalHeader>
+						<TerminalContent className="space-y-3 text-[13px]">
+							<div className="space-y-2 border-b border-neutral-100 pb-3 font-medium text-neutral-600">
+								<div className="grid min-w-0 grid-cols-[3rem_minmax(0,1fr)] items-center gap-3">
+									<span className="w-12 shrink-0 font-semibold text-[var(--brand)]">
+										agent
+									</span>
+									<span>The prototype is now updated and ready.</span>
+								</div>
+							</div>
+							<div className="grid min-w-0 grid-cols-[3rem_minmax(0,1fr)] items-center gap-3 font-medium text-neutral-700">
+								<span className="w-12 shrink-0 font-semibold">you</span>
+								<span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1">
+									<span className="font-semibold text-neutral-600">/share</span>
+									<span className="text-neutral-400">
+										I would like to show it to the team
+									</span>
+									<Kbd className="h-7 border border-neutral-200 bg-neutral-50 px-2 font-mono text-neutral-800 shadow-[0_1px_0_#d4d4d4]">
+										<CornerDownLeft aria-hidden="true" />
+										Enter
+									</Kbd>
+								</span>
+							</div>
+							<div className="grid min-w-0 grid-cols-[3rem_minmax(0,1fr)] items-center gap-3 font-medium">
+								<span className="w-12 shrink-0 font-semibold text-[var(--brand)]">
+									agent
+								</span>
+								<span className="flex min-w-0 items-center gap-2">
+									<Check
+										aria-hidden="true"
+										className="shrink-0 text-emerald-600"
+										size={13}
+									/>
+									<span className="shrink-0 text-neutral-600">
+										Here is a link:
+									</span>
+									<Link2
+										aria-hidden="true"
+										className="shrink-0 text-[var(--brand)]"
+										size={13}
+									/>
+									<span className="break-all text-[var(--brand-hover)] underline decoration-[var(--brand-line)] underline-offset-2">
+										shareit.fast/a/sharing-should-be-easy
+									</span>
+								</span>
+							</div>
+						</TerminalContent>
+					</Terminal>
 				</div>
 
 				<div className="pt-8 lg:py-8 lg:pl-16">
 					<p className="paper-mono text-lg font-bold tracking-[-0.03em] text-black">
-						Set up shareit.fast
+						Add <span className="text-[var(--brand)]">/share</span> to your
+						agent
 					</p>
 					<p className="mt-2 text-sm leading-6 text-neutral-500">
-						Choose your agent. Copy the line. Paste it into your session.
+						Choose your agent. Copy the setup line. Paste it once.
 					</p>
 
 					<div className="mt-6 grid gap-3">
@@ -66,17 +125,17 @@ function Home() {
 					<p className="mt-3 text-xs leading-5 text-neutral-500">
 						Inspect the{" "}
 						<a
-							className="text-[#d45f3f] hover:text-[#a9472e]"
-							href="/setup/opencode.md"
-						>
-							OpenCode command
-						</a>{" "}
-						or{" "}
-						<a
-							className="text-[#d45f3f] hover:text-[#a9472e]"
+							className="text-[var(--brand)] hover:text-[var(--brand-hover)]"
 							href="/setup/claude-code.md"
 						>
 							Claude Code command
+						</a>{" "}
+						or{" "}
+						<a
+							className="text-[var(--brand)] hover:text-[var(--brand-hover)]"
+							href="/setup/opencode.md"
+						>
+							OpenCode command
 						</a>
 						.
 					</p>
@@ -86,7 +145,7 @@ function Home() {
 	);
 }
 
-function Installer({ name, logo, prompt, tone }: (typeof INSTALLERS)[number]) {
+function Installer({ name, logo, prompt }: (typeof INSTALLERS)[number]) {
 	const [copyState, setCopyState] = useState<"idle" | "copied" | "error">(
 		"idle",
 	);
@@ -125,11 +184,7 @@ function Installer({ name, logo, prompt, tone }: (typeof INSTALLERS)[number]) {
 			) : (
 				<Copy
 					aria-hidden="true"
-					className={
-						tone === "coral"
-							? "text-neutral-400 group-hover:text-[#d45f3f]"
-							: "text-neutral-400 group-hover:text-[#625b91]"
-					}
+					className="text-neutral-400 group-hover:text-[var(--brand)]"
 					size={18}
 				/>
 			)}

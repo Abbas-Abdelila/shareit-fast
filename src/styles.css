@@ -15,6 +15,9 @@
   --muted: #6b7280;
   --line: #e5e5e5;
   --soft: #f7f7f7;
+  --brand: #e85d2a;
+  --brand-hover: #b94721;
+  --brand-line: #efc3b3;
 
   /* Neutral aliases retained for the shared viewer and route shell. */
   --sea-ink: var(--ink);
