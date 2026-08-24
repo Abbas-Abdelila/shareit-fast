@@ -27,12 +27,14 @@ Use $ARGUMENTS to identify the artifact. If it is empty and the intended artifac
 5. Write the HTML document to a temporary file outside the project.
 6. Run:
 
-   curl --fail-with-body --silent --show-error -X POST -H "Content-Type: text/html" -H "X-Shareit-Agent: opencode" -H "X-Shareit-Version: 1" --data-binary @PATH_TO_TEMP_FILE https://dev.shareit.fast/api/artifacts
+   curl --fail-with-body --silent --show-error -X POST -H "Content-Type: text/html" -H "X-Shareit-Agent: opencode" -H "X-Shareit-Version: 1" --data-binary @PATH_TO_TEMP_FILE https://shareit.fast/api/artifacts
 
 7. If the server returns validation issues, use each issue's `code` and `message` to repair the HTML and retry once. Do not ignore or hide validation failures.
 8. Remove the temporary file.
 9. Return the URL from the successful JSON response. If publishing still fails, show the server response instead of claiming the artifact was published.
 ```
+
+Successful links use a compact eight-character ID, for example `https://shareit.fast/a/K7mQ2xVp`.
 
 Restart OpenCode once so it discovers the command.
 
