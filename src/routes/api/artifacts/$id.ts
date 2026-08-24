@@ -16,7 +16,7 @@ export const Route = createFileRoute("/api/artifacts/$id")({
 
 				return new Response(artifact.body, {
 					headers: {
-						"Cache-Control": "public, max-age=31536000, immutable",
+						"Cache-Control": "no-store",
 						"Content-Length": artifact.size.toString(),
 						"Content-Type": "application/octet-stream",
 						"X-Content-Type-Options": "nosniff",

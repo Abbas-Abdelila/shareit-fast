@@ -24,6 +24,8 @@ const ARTIFACT_ERROR_RESPONSES = {
 	},
 } as const;
 
+const MAX_ID_ATTEMPTS = 5;
+
 export const Route = createFileRoute("/api/artifacts")({
 	server: {
 		handlers: {
@@ -57,23 +59,49 @@ export const Route = createFileRoute("/api/artifacts")({
 					);
 				}
 
-				const id = createArtifactId();
-				const r2Key = `artifacts/${id}.html`;
+				let id: string | undefined;
 
 				try {
-					await env.ARTIFACTS.put(r2Key, result.html, {
-						httpMetadata: { contentType: "text/html; charset=utf-8" },
-						customMetadata: {
-							agent: request.headers.get("x-shareit-agent") ?? "unknown",
-							version: request.headers.get("x-shareit-version") ?? "unknown",
-						},
-					});
+					for (let attempt = 0; attempt < MAX_ID_ATTEMPTS; attempt++) {
+						const candidate = createArtifactId();
+						const stored = await env.ARTIFACTS.put(
+							`artifacts/${candidate}.html`,
+							result.html,
+							{
+								onlyIf: { etagDoesNotMatch: "*" },
+								httpMetadata: { contentType: "text/html; charset=utf-8" },
+								customMetadata: {
+									agent: request.headers.get("x-shareit-agent") ?? "unknown",
+									version:
+										request.headers.get("x-shareit-version") ?? "unknown",
+								},
+							},
+						);
+
+						if (stored) {
+							id = candidate;
+							break;
+						}
+					}
 				} catch (error) {
 					console.error(
 						JSON.stringify({
 							message: "artifact upload failed",
 							error: error instanceof Error ? error.message : String(error),
 						}),
+					);
+					return Response.json(
+						{
+							code: "ArtifactStorageError",
+							error: "Could not publish the HTML artifact.",
+						},
+						{ status: 500 },
+					);
+				}
+
+				if (!id) {
+					console.error(
+						JSON.stringify({ message: "artifact ID allocation exhausted" }),
 					);
 					return Response.json(
 						{

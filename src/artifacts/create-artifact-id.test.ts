@@ -1,8 +1,14 @@
 import { expect, it } from "vitest";
 import { createArtifactId } from "./create-artifact-id";
 
-it("creates a share-oriented artifact ID with a cryptographic suffix", () => {
+it("creates a compact base62 artifact ID", () => {
 	const id = createArtifactId();
 
-	expect(id).toMatch(/^sharing-should-be-easy-[A-Za-z0-9_-]{16}$/);
+	expect(id).toMatch(/^[A-Za-z0-9]{8}$/);
+});
+
+it("creates distinct artifact IDs", () => {
+	const ids = new Set(Array.from({ length: 1_000 }, createArtifactId));
+
+	expect(ids.size).toBe(1_000);
 });
