@@ -10,8 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ApiArtifactsRouteImport } from './routes/api/artifacts'
 import { Route as AIdRouteImport } from './routes/a/$id'
+import { Route as ApiArtifactsRouteImport } from './routes/api/artifacts'
 import { Route as ApiArtifactsIdRouteImport } from './routes/api/artifacts/$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -19,14 +19,14 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiArtifactsRoute = ApiArtifactsRouteImport.update({
-  id: '/api/artifacts',
-  path: '/api/artifacts',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AIdRoute = AIdRouteImport.update({
   id: '/a/$id',
   path: '/a/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiArtifactsRoute = ApiArtifactsRouteImport.update({
+  id: '/api/artifacts',
+  path: '/api/artifacts',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiArtifactsIdRoute = ApiArtifactsIdRouteImport.update({
@@ -77,18 +77,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/artifacts': {
-      id: '/api/artifacts'
-      path: '/api/artifacts'
-      fullPath: '/api/artifacts'
-      preLoaderRoute: typeof ApiArtifactsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/a/$id': {
       id: '/a/$id'
       path: '/a/$id'
       fullPath: '/a/$id'
       preLoaderRoute: typeof AIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/artifacts': {
+      id: '/api/artifacts'
+      path: '/api/artifacts'
+      fullPath: '/api/artifacts'
+      preLoaderRoute: typeof ApiArtifactsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/artifacts/$id': {

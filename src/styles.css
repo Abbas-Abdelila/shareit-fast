@@ -1,6 +1,4 @@
 @import 'tailwindcss';
-@plugin '@tailwindcss/typography';
-@import 'tw-animate-css';
 
 @font-face {
   font-family: 'Paper Mono';

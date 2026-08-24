@@ -15,22 +15,22 @@ const INSTALLERS = [
 		name: "Claude Code",
 		logo: "/logos/claude-code.svg",
 		prompt:
-			"Read https://dev.shareit.fast/setup/claude-code.md and set up super-fast sharing in Claude Code.",
+			"Read https://shareit.fast/setup/claude-code.md and set up super-fast sharing in Claude Code.",
 	},
 	{
 		name: "OpenCode",
 		logo: "/logos/opencode.svg",
 		prompt:
-			"Read https://dev.shareit.fast/setup/opencode.md and set up super-fast sharing in OpenCode.",
+			"Read https://shareit.fast/setup/opencode.md and set up super-fast sharing in OpenCode.",
 	},
 ] as const;
 
 function Home() {
-	const [demoSent, setDemoSent] = useState(false);
+	const [demoPressed, setDemoPressed] = useState(false);
 
 	function sendDemoCommand() {
-		setDemoSent(true);
-		window.setTimeout(() => setDemoSent(false), 1200);
+		setDemoPressed(true);
+		window.setTimeout(() => setDemoPressed(false), 500);
 	}
 
 	return (
@@ -89,16 +89,16 @@ function Home() {
 									</span>
 									<button
 										aria-label="Send the example /share command"
-										className="inline-flex h-7 min-w-16 items-center justify-center gap-1.5 rounded-md border border-neutral-200 bg-white px-2 font-mono text-xs font-bold text-neutral-900 shadow-[0_2px_0_#d4d4d4] transition-[transform,box-shadow] hover:-translate-y-px hover:shadow-[0_3px_0_#d4d4d4] active:translate-y-0.5 active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+										className={`inline-flex h-7 min-w-16 items-center justify-center gap-1.5 rounded-md border bg-white px-2 font-mono text-xs font-bold text-neutral-900 transition-[transform,box-shadow,border-color] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black ${
+											demoPressed
+												? "translate-y-0.5 border-emerald-400 shadow-[0_0_0_3px_#d1fae5]"
+												: "border-neutral-200 shadow-[0_2px_0_#d4d4d4] hover:-translate-y-px hover:shadow-[0_3px_0_#d4d4d4] active:translate-y-0.5 active:shadow-none"
+										}`}
 										onClick={sendDemoCommand}
 										type="button"
 									>
-										{demoSent ? (
-											<Check aria-hidden="true" size={12} />
-										) : (
-											<CornerDownLeft aria-hidden="true" size={12} />
-										)}
-										{demoSent ? "Sent" : "Enter"}
+										<CornerDownLeft aria-hidden="true" size={12} />
+										Enter
 									</button>
 								</span>
 							</div>
@@ -146,7 +146,7 @@ function Home() {
 					</div>
 
 					<p className="paper-mono mt-5 text-xs text-neutral-400">
-						No account. No project changes.
+						No account required.
 					</p>
 					<p className="mt-3 text-xs leading-5 text-neutral-500">
 						Inspect the{" "}
