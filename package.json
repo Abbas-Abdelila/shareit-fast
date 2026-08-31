@@ -23,6 +23,7 @@
 		"test:unit": "vitest run --config vitest.config.ts",
 		"test:integration": "pnpm run build && vitest run --config vitest.integration.config.ts",
 		"typecheck": "tsc --noEmit && tsc --noEmit -p tests/integration/tsconfig.json",
+		"smoke:production": "node scripts/smoke-production.mjs",
 		"format": "biome format",
 		"lint": "biome lint",
 		"check": "biome check",
