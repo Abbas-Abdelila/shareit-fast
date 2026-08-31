@@ -25,6 +25,8 @@ Open [shareit.fast](https://shareit.fast) and give your agent one setup line:
 
 After that, run `/share` whenever you want to publish a prototype, report, diagram, presentation, or dashboard.
 
+When visual choices are missing, the supplied agent workflows use shared [design guidance](https://shareit.fast/setup/design-standard.md) to raise execution quality without overriding the user's brief or an artifact's existing design.
+
 ## How it works
 
 ```txt
