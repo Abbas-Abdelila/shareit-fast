@@ -63,6 +63,10 @@ R2 buckets are private and exposed only through the Worker binding. The content 
 
 The root Wrangler configuration is development. `env.production` defines a separate Worker, R2 bucket, custom domain, and `APP_ENV` value. Because the Cloudflare Vite plugin flattens environments at build time, production builds explicitly set `CLOUDFLARE_ENV=production` before deployment.
 
+### Runtime Verification
+
+Unit tests cover artifact reading, validation, ID generation, and publication policy. A separate Cloudflare integration suite builds the Worker and exercises publication and retrieval through the real request handlers with an isolated local R2 binding.
+
 ## Current Limitations
 
 - Links are unlisted, not private or authenticated.
@@ -78,6 +82,5 @@ These boundaries are documented rather than hidden because they influence how th
 
 1. Configure an R2 lifecycle policy for fixed retention.
 2. Add Cloudflare rate limits and an abuse-reporting path before broader anonymous use.
-3. Add integration coverage for R2 publication, collision retries, and retrieval.
-4. Move rendering to a dedicated untrusted-content origin before introducing authenticated application state.
-5. Introduce metadata storage only when stable links, versioning, or per-artifact lifecycle rules require it.
+3. Move rendering to a dedicated untrusted-content origin before introducing authenticated application state.
+4. Introduce metadata storage only when stable links, versioning, or per-artifact lifecycle rules require it.
