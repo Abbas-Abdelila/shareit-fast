@@ -67,12 +67,14 @@ The root Wrangler configuration is development. `env.production` defines a separ
 
 Unit tests cover artifact reading, validation, ID generation, and publication policy. A separate Cloudflare integration suite builds the Worker and exercises publication and retrieval through the real request handlers with an isolated local R2 binding.
 
+A production smoke test publishes and retrieves one artifact, then deletes its R2 object in a `finally` block and confirms that retrieval returns `404`.
+
 ## Current Limitations
 
 - Links are unlisted, not private or authenticated.
 - Every publication is an immutable snapshot with a new URL.
-- Artifacts persist until manually removed.
-- Anonymous upload and view rate limits are not yet configured.
+- Artifacts persist until manually removed; automatic retention is intentionally deferred until product usage is clearer.
+- Artifact publishing is rate limited at the Cloudflare edge. Views are not currently rate limited.
 - There is no automated abuse-reporting or takedown workflow.
 - The validator intentionally rejects network-loaded scripts, stylesheets, images, fonts, and media.
 
@@ -80,7 +82,6 @@ These boundaries are documented rather than hidden because they influence how th
 
 ## Next Steps
 
-1. Configure an R2 lifecycle policy for fixed retention.
-2. Add Cloudflare rate limits and an abuse-reporting path before broader anonymous use.
-3. Move rendering to a dedicated untrusted-content origin before introducing authenticated application state.
-4. Introduce metadata storage only when stable links, versioning, or per-artifact lifecycle rules require it.
+1. Add an abuse-reporting path before broader anonymous use.
+2. Move rendering to a dedicated untrusted-content origin before introducing authenticated application state.
+3. Introduce metadata storage only when stable links, versioning, or access-based lifecycle rules require it.

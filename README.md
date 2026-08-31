@@ -73,7 +73,7 @@ Check everything:
 ```bash
 pnpm check
 pnpm test
-pnpm exec tsc --noEmit
+pnpm typecheck
 pnpm build
 ```
 
@@ -84,6 +84,7 @@ Development and production use separate Cloudflare Workers and R2 buckets.
 ```bash
 pnpm cf-typegen
 pnpm deploy:production
+pnpm smoke:production
 ```
 
 `build:production` sets `CLOUDFLARE_ENV=production` before Vite creates the deployment package.
@@ -92,7 +93,7 @@ pnpm deploy:production
 
 Links are unlisted, not private.
 
-Each publication is an immutable snapshot with a new URL. Artifacts currently persist until manually removed. Rate limiting, abuse reporting, and an R2 lifecycle policy are next.
+Each publication is an immutable snapshot with a new URL. Artifacts currently persist until manually removed. Publishing is rate limited at the Cloudflare edge; abuse reporting remains planned before broader public use.
 
 Please do not publish secrets, credentials, private source code, or sensitive data.
 
