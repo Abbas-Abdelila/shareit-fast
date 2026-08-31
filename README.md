@@ -79,11 +79,10 @@ pnpm build
 
 ## Deploy it
 
-Development and production use separate Cloudflare Workers, R2 buckets, and D1 databases.
+Development and production use separate Cloudflare Workers and R2 buckets.
 
 ```bash
 pnpm cf-typegen
-pnpm db:migrate:production
 pnpm deploy:production
 ```
 
@@ -93,13 +92,13 @@ pnpm deploy:production
 
 Links are unlisted, not private.
 
-The D1 expiration schema is ready, but the live request path does not enforce automatic expiration yet. Rate limiting, abuse reporting, and scheduled cleanup are next.
+Each publication is an immutable snapshot with a new URL. Artifacts currently persist until manually removed. Rate limiting, abuse reporting, and an R2 lifecycle policy are next.
 
 Please do not publish secrets, credentials, private source code, or sensitive data.
 
 ## Built with
 
-TanStack Start, React, Cloudflare Workers, R2, D1, Drizzle, Tailwind CSS, and TypeScript.
+TanStack Start, React, Cloudflare Workers, R2, Tailwind CSS, and TypeScript.
 
 Read [APPROACH.md](./APPROACH.md) for the architecture, tradeoffs, and next steps.
 

@@ -59,12 +59,12 @@ R2 buckets are private and exposed only through the Worker binding. The content 
 
 ### Environment Isolation
 
-The root Wrangler configuration is development. `env.production` defines a separate Worker, R2 bucket, D1 database, custom domain, and `APP_ENV` value. Because the Cloudflare Vite plugin flattens environments at build time, production builds explicitly set `CLOUDFLARE_ENV=production` before deployment.
+The root Wrangler configuration is development. `env.production` defines a separate Worker, R2 bucket, custom domain, and `APP_ENV` value. Because the Cloudflare Vite plugin flattens environments at build time, production builds explicitly set `CLOUDFLARE_ENV=production` before deployment.
 
 ## Current Limitations
 
 - Links are unlisted, not private or authenticated.
-- The D1 expiration schema is provisioned but not used by the live request path.
+- Every publication is an immutable snapshot with a new URL.
 - Artifacts persist until manually removed.
 - Anonymous upload and view rate limits are not yet configured.
 - There is no automated abuse-reporting or takedown workflow.
@@ -74,9 +74,8 @@ These boundaries are documented rather than hidden because they influence how th
 
 ## Next Steps
 
-1. Write artifact metadata and expiration timestamps to D1.
-2. Enforce expiration during reads and return `410` before cleanup.
-3. Add scheduled, idempotent D1 and R2 cleanup with orphan reconciliation.
-4. Add Cloudflare rate limits and an abuse-reporting path before broader anonymous use.
-5. Add integration coverage for R2 collision retries, expiration, and cleanup.
-6. Move rendering to a dedicated untrusted-content origin before introducing authenticated application state.
+1. Configure an R2 lifecycle policy for fixed retention.
+2. Add Cloudflare rate limits and an abuse-reporting path before broader anonymous use.
+3. Add integration coverage for R2 publication, collision retries, and retrieval.
+4. Move rendering to a dedicated untrusted-content origin before introducing authenticated application state.
+5. Introduce metadata storage only when stable links, versioning, or per-artifact lifecycle rules require it.

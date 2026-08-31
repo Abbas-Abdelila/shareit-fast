@@ -17,14 +17,6 @@
 			"jurisdiction": "eu"
 		}
 	],
-	"d1_databases": [
-		{
-			"binding": "DB",
-			"database_name": "shareit-fast-dev",
-			"database_id": "96b72c7d-ced5-4b8f-a3c3-0e64f70e00b2",
-			"migrations_dir": "drizzle/migrations"
-		}
-	],
 	"routes": [{ "pattern": "dev.shareit.fast", "custom_domain": true }],
 	"env": {
 		"production": {
@@ -36,14 +28,6 @@
 					"binding": "ARTIFACTS",
 					"bucket_name": "shareit-fast-artifacts",
 					"jurisdiction": "eu"
-				}
-			],
-			"d1_databases": [
-				{
-					"binding": "DB",
-					"database_name": "shareit-fast",
-					"database_id": "3e093c56-1447-4fb6-8720-ea764e15c177",
-					"migrations_dir": "drizzle/migrations"
 				}
 			],
 			"routes": [{ "pattern": "shareit.fast", "custom_domain": true }]
