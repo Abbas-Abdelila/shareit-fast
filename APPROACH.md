@@ -39,6 +39,8 @@ Public IDs contain eight characters from a case-sensitive base62 alphabet. Rando
 
 Eight base62 characters provide about 47.6 bits of identifier space. That is appropriate for compact unlisted links, but it is not authentication. R2 receives every upload with an `etagDoesNotMatch: "*"` precondition, so two requests can never overwrite the same key. A collision returns `null`; the Worker generates another ID and retries up to five times.
 
+`publishArtifact` owns ID allocation, R2 key construction, object metadata, conditional creation, and collision retries. The route remains responsible for HTTP responses and structured logging.
+
 The homepage may show `sharing-should-be-easy` as marketing copy. Real artifact IDs never include that phrase.
 
 ### Sandboxed Browser Rendering

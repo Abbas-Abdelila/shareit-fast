@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { validateArtifact } from "./validate-artifact";
+import { validateArtifact } from "#/artifacts/validate-artifact";
 
 const encoder = new TextEncoder();
 

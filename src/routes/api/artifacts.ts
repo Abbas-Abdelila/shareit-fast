@@ -1,6 +1,6 @@
 import { env } from "cloudflare:workers";
 import { createFileRoute } from "@tanstack/react-router";
-import { createArtifactId } from "#/artifacts/create-artifact-id";
+import { publishArtifact } from "#/artifacts/publish-artifact";
 import { readArtifactUpload } from "#/artifacts/read-artifact-upload";
 import { validateArtifact } from "#/artifacts/validate-artifact";
 
@@ -23,23 +23,26 @@ const ARTIFACT_ERROR_RESPONSES = {
 	},
 } as const;
 
-const MAX_ID_ATTEMPTS = 5;
+const ARTIFACT_STORAGE_ERROR = {
+	code: "ArtifactStorageError",
+	error: "Could not publish the HTML artifact.",
+} as const;
 
 export const Route = createFileRoute("/api/artifacts")({
 	server: {
 		handlers: {
 			POST: async ({ request }) => {
-				const result = await readArtifactUpload(request);
+				const upload = await readArtifactUpload(request);
 
-				if (!result.ok) {
-					const response = ARTIFACT_ERROR_RESPONSES[result.error.code];
+				if (!upload.ok) {
+					const response = ARTIFACT_ERROR_RESPONSES[upload.error.code];
 					return Response.json(
-						{ code: result.error.code, error: response.message },
+						{ code: upload.error.code, error: response.message },
 						{ status: response.status },
 					);
 				}
 
-				const issues = validateArtifact(result.html);
+				const issues = validateArtifact(upload.html);
 				if (issues.length > 0) {
 					return Response.json(
 						{
@@ -51,30 +54,14 @@ export const Route = createFileRoute("/api/artifacts")({
 					);
 				}
 
+				const agent = request.headers.get("x-shareit-agent") ?? "unknown";
 				let id: string | undefined;
-
 				try {
-					for (let attempt = 0; attempt < MAX_ID_ATTEMPTS; attempt++) {
-						const candidate = createArtifactId();
-						const stored = await env.ARTIFACTS.put(
-							`artifacts/${candidate}.html`,
-							result.html,
-							{
-								onlyIf: { etagDoesNotMatch: "*" },
-								httpMetadata: { contentType: "text/html; charset=utf-8" },
-								customMetadata: {
-									agent: request.headers.get("x-shareit-agent") ?? "unknown",
-									version:
-										request.headers.get("x-shareit-version") ?? "unknown",
-								},
-							},
-						);
-
-						if (stored) {
-							id = candidate;
-							break;
-						}
-					}
+					id = await publishArtifact(env.ARTIFACTS, {
+						html: upload.html,
+						agent,
+						version: request.headers.get("x-shareit-version") ?? "unknown",
+					});
 				} catch (error) {
 					console.error(
 						JSON.stringify({
@@ -82,26 +69,14 @@ export const Route = createFileRoute("/api/artifacts")({
 							error: error instanceof Error ? error.message : String(error),
 						}),
 					);
-					return Response.json(
-						{
-							code: "ArtifactStorageError",
-							error: "Could not publish the HTML artifact.",
-						},
-						{ status: 500 },
-					);
+					return Response.json(ARTIFACT_STORAGE_ERROR, { status: 500 });
 				}
 
 				if (!id) {
 					console.error(
 						JSON.stringify({ message: "artifact ID allocation exhausted" }),
 					);
-					return Response.json(
-						{
-							code: "ArtifactStorageError",
-							error: "Could not publish the HTML artifact.",
-						},
-						{ status: 500 },
-					);
+					return Response.json(ARTIFACT_STORAGE_ERROR, { status: 500 });
 				}
 
 				const url = new URL(`/a/${id}`, request.url).toString();
@@ -109,8 +84,8 @@ export const Route = createFileRoute("/api/artifacts")({
 					JSON.stringify({
 						message: "artifact published",
 						id,
-						size: result.html.byteLength,
-						agent: request.headers.get("x-shareit-agent") ?? "unknown",
+						size: upload.html.byteLength,
+						agent,
 					}),
 				);
 

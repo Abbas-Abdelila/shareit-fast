@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { readArtifactUpload } from "./read-artifact-upload";
+import { readArtifactUpload } from "#/artifacts/read-artifact-upload";
 
 it("reads an HTML document", async () => {
 	const html = "<h1>Hello, world!</h1>";
