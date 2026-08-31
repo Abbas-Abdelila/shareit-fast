@@ -31,6 +31,8 @@ GET /a/:id
 
 The publish endpoint accepts a raw `text/html` body instead of multipart form data. Agents can call it with one `curl` command, and the server can enforce a byte limit while reading the stream. The request is rejected if it is empty, larger than 10 MiB, malformed UTF-8, structurally incomplete, or dependent on external assets.
 
+`readArtifactUpload` is an ordinary async TypeScript function. It returns a discriminated result so expected upload failures remain explicit and typed without being thrown. The route translates each error code into its HTTP response.
+
 ### Compact IDs With Atomic Collision Handling
 
 Public IDs contain eight characters from a case-sensitive base62 alphabet. Random bytes are rejection-sampled before alphabet mapping to avoid modulo bias.

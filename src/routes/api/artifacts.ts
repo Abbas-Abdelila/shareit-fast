@@ -1,8 +1,7 @@
 import { env } from "cloudflare:workers";
 import { createFileRoute } from "@tanstack/react-router";
-import { Effect } from "effect";
 import { createArtifactId } from "#/artifacts/create-artifact-id";
-import { readArtifact } from "#/artifacts/read-artifact";
+import { readArtifactUpload } from "#/artifacts/read-artifact-upload";
 import { validateArtifact } from "#/artifacts/validate-artifact";
 
 const ARTIFACT_ERROR_RESPONSES = {
@@ -30,19 +29,12 @@ export const Route = createFileRoute("/api/artifacts")({
 	server: {
 		handlers: {
 			POST: async ({ request }) => {
-				const result = await Effect.runPromise(
-					readArtifact(request).pipe(
-						Effect.match({
-							onFailure: (error) => ({ ok: false, error }) as const,
-							onSuccess: (html) => ({ ok: true, html }) as const,
-						}),
-					),
-				);
+				const result = await readArtifactUpload(request);
 
 				if (!result.ok) {
-					const response = ARTIFACT_ERROR_RESPONSES[result.error._tag];
+					const response = ARTIFACT_ERROR_RESPONSES[result.error.code];
 					return Response.json(
-						{ code: result.error._tag, error: response.message },
+						{ code: result.error.code, error: response.message },
 						{ status: response.status },
 					);
 				}

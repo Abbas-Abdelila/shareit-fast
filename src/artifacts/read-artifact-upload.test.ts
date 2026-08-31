@@ -1,6 +1,5 @@
-import { Effect } from "effect";
 import { expect, it } from "vitest";
-import { readArtifact } from "./read-artifact";
+import { readArtifactUpload } from "./read-artifact-upload";
 
 it("reads an HTML document", async () => {
 	const html = "<h1>Hello, world!</h1>";
@@ -10,9 +9,12 @@ it("reads an HTML document", async () => {
 		body: html,
 	});
 
-	const bytes = await Effect.runPromise(readArtifact(request));
+	const result = await readArtifactUpload(request);
 
-	expect(new TextDecoder().decode(bytes)).toBe(html);
+	expect(result.ok).toBe(true);
+	if (result.ok) {
+		expect(new TextDecoder().decode(result.html)).toBe(html);
+	}
 });
 
 it("rejects a non-HTML document", async () => {
@@ -22,11 +24,12 @@ it("rejects a non-HTML document", async () => {
 		body: "Hello",
 	});
 
-	const error = await Effect.runPromise(
-		readArtifact(request).pipe(Effect.flip),
-	);
+	const result = await readArtifactUpload(request);
 
-	expect(error._tag).toBe("UnsupportedContentType");
+	expect(result).toEqual({
+		ok: false,
+		error: { code: "UnsupportedContentType" },
+	});
 });
 
 it("rejects an oversized streamed document without a content length", async () => {
@@ -43,9 +46,10 @@ it("rejects an oversized streamed document without a content length", async () =
 		duplex: "half",
 	} as RequestInit & { duplex: "half" });
 
-	const error = await Effect.runPromise(
-		readArtifact(request).pipe(Effect.flip),
-	);
+	const result = await readArtifactUpload(request);
 
-	expect(error._tag).toBe("ArtifactTooLarge");
+	expect(result).toEqual({
+		ok: false,
+		error: { code: "ArtifactTooLarge" },
+	});
 });

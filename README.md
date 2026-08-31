@@ -99,7 +99,7 @@ Please do not publish secrets, credentials, private source code, or sensitive da
 
 ## Built with
 
-TanStack Start, React, Cloudflare Workers, R2, D1, Drizzle, Tailwind CSS, Effect, and TypeScript.
+TanStack Start, React, Cloudflare Workers, R2, D1, Drizzle, Tailwind CSS, and TypeScript.
 
 Read [APPROACH.md](./APPROACH.md) for the architecture, tradeoffs, and next steps.
 
