@@ -7,6 +7,25 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><title>Smoke test
 let artifactId;
 
 try {
+	const publicPages = [
+		["/", "<title>Share it Fast</title>"],
+		["/setup/claude-code.md", "# Set up shareit.fast in Claude Code"],
+		["/setup/opencode.md", "# Set up shareit.fast in OpenCode"],
+		["/setup/design-standard.md", "# shareit.fast design guidance"],
+	];
+
+	for (const [path, expectedContent] of publicPages) {
+		const response = await fetch(`${origin}${path}`);
+		if (response.status !== 200) {
+			throw new Error(`${path} returned ${response.status}`);
+		}
+		if (!(await response.text()).includes(expectedContent)) {
+			throw new Error(`${path} did not include its expected content`);
+		}
+	}
+
+	console.log("Verified public launch pages");
+
 	const publicationResponse = await fetch(`${origin}/api/artifacts`, {
 		method: "POST",
 		headers: {
@@ -41,7 +60,15 @@ try {
 		throw new Error("Retrieved artifact did not match the publication");
 	}
 
-	console.log(`Published and retrieved ${artifactId}`);
+	const viewerResponse = await fetch(`${origin}/a/${artifactId}`);
+	if (viewerResponse.status !== 200) {
+		throw new Error(`Viewer returned ${viewerResponse.status}`);
+	}
+	if (!(await viewerResponse.text()).includes("Shared with shareit.fast")) {
+		throw new Error("Viewer did not include its expected page title");
+	}
+
+	console.log(`Published, retrieved, and verified viewer route for ${artifactId}`);
 } finally {
 	if (artifactId) {
 		const cleanup = spawnSync(
