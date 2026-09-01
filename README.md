@@ -37,7 +37,7 @@ HTML -> validation -> private R2 object -> sandboxed share page
 2. The Worker validates it and enforces a 10 MiB limit while reading the stream.
 3. It generates a random eight-character base62 ID.
 4. R2 creates the object only if that ID is free. Collisions get a new ID and another try.
-5. The share page renders the artifact in a sandboxed iframe with an opaque origin.
+5. The share page applies a restrictive CSP and renders the artifact in a sandboxed iframe with an opaque origin.
 
 Uploaded HTML never enters the application React tree. The API also serves it as `application/octet-stream`, not executable HTML.
 

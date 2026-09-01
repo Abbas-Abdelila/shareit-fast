@@ -45,7 +45,7 @@ The homepage may show `sharing-should-be-easy` as marketing copy. Real artifact 
 
 ### Sandboxed Browser Rendering
 
-Uploaded content is active browser content and is treated as untrusted. The viewer fetches it as `application/octet-stream`, creates a local `text/html` Blob URL, and loads that URL in an iframe with:
+Uploaded content is active browser content and is treated as untrusted. The viewer fetches it as `application/octet-stream`, parses it inertly, and prepends a Content Security Policy before creating a local `text/html` Blob URL. The policy permits inline code and embedded `data:` or `blob:` resources while blocking network connections, forms, objects, and base URL changes. The viewer loads the Blob URL in an iframe with:
 
 ```html
 <iframe sandbox="allow-scripts" />
@@ -53,7 +53,7 @@ Uploaded content is active browser content and is treated as untrusted. The view
 
 The iframe does not receive `allow-same-origin`, forms, popups, downloads, or top-level navigation. Blob URLs are revoked when content changes or the viewer unmounts. Uploaded markup is never inserted with `dangerouslySetInnerHTML` or `srcDoc`.
 
-The sandbox limits capabilities; it does not make malicious HTML harmless. Artifacts can still render deceptive interfaces, consume client resources, or attempt outbound requests.
+The sandbox and CSP limit capabilities; they do not make malicious HTML harmless. Artifacts can still render deceptive interfaces, consume client resources, or navigate their own frame.
 
 ### Private Object Storage
 
@@ -67,7 +67,7 @@ The root Wrangler configuration is development. `env.production` defines a separ
 
 Unit tests cover artifact reading, validation, ID generation, and publication policy. A separate Cloudflare integration suite builds the Worker and exercises publication and retrieval through the real request handlers with an isolated local R2 binding.
 
-A production smoke test publishes and retrieves one artifact, then deletes its R2 object in a `finally` block and confirms that retrieval returns `404`.
+A production smoke test checks the homepage and public setup documents, publishes and retrieves one artifact, verifies its viewer route, then deletes its R2 object in a `finally` block and confirms that retrieval returns `404`.
 
 ## Current Limitations
 
