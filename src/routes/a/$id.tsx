@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Check, Copy, Link2 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { addArtifactCsp } from "#/artifacts/add-artifact-csp";
 
 export const Route = createFileRoute("/a/$id")({
 	component: ArtifactPage,
@@ -32,8 +33,9 @@ function ArtifactPage() {
 					);
 				}
 				const bytes = await response.arrayBuffer();
+				const html = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
 				objectUrl = URL.createObjectURL(
-					new Blob([bytes], { type: "text/html" }),
+					new Blob([addArtifactCsp(html)], { type: "text/html;charset=utf-8" }),
 				);
 				setArtifactUrl(objectUrl);
 			} catch (loadError) {
@@ -89,6 +91,7 @@ function ArtifactPage() {
 				{artifactUrl ? (
 					<iframe
 						className="h-full w-full rounded-lg bg-white ring-1 ring-black/10"
+						referrerPolicy="no-referrer"
 						sandbox="allow-scripts"
 						src={artifactUrl}
 						title="Shared artifact"
