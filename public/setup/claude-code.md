@@ -27,7 +27,7 @@ Use any arguments after /share to identify the artifact. If there are none and t
 4. Include all CSS and JavaScript inline. Embed required images, fonts, and other assets as data URLs. Do not depend on local paths, external scripts, external stylesheets, CSS imports, or network-loaded media.
 5. Check that the artifact does not contain secrets, credentials, environment variables, private source code, or unrelated files. Ask before publishing if it appears sensitive.
 6. Write the HTML document to a temporary file outside the project.
-7. When you created or redesigned the artifact, critique it against the design guidance before publishing. Inspect the temporary file at desktop and mobile sizes when the available tools support previews, then fix every weakness you identify.
+7. Inspect the temporary file when the available tools support previews. For every artifact, verify that content, layout, embedded assets, and interactions survived conversion at the sizes relevant to its format. When you created or redesigned visual choices, also critique them against the design guidance. Fix every weakness you identify before publishing.
 8. Run:
 
    curl --fail-with-body --silent --show-error -X POST -H "Content-Type: text/html" -H "X-Shareit-Agent: claude-code" -H "X-Shareit-Version: 1" --data-binary @PATH_TO_TEMP_FILE https://shareit.fast/api/artifacts
